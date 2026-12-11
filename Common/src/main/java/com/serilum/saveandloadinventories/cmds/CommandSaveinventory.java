@@ -1,29 +1,29 @@
 package com.serilum.saveandloadinventories.cmds;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.natamus.collective.functions.MessageFunctions;
-import com.natamus.collective.functions.PlayerFunctions;
-import com.natamus.collective.functions.StringFunctions;
+import com.serilum.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.PlayerFunctions;
+import com.serilum.collective.functions.StringFunctions;
 import com.serilum.saveandloadinventories.util.Util;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
-import net.minecraft.server.permissions.Permissions;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.world.entity.player.Player;
 
 public class CommandSaveinventory {
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-		dispatcher.register(Commands.literal("saveinventory").requires((iCommandSender) -> iCommandSender.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
-			.then(Commands.argument("inventory-name", StringArgumentType.word())
+		dispatcher.register(Commands.literal("saveinventory").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
+			.then(Commands.argument("inventory-name", StringArgument.word())
 			.executes((command) -> {
 				return saveinventory(command);
 			}))
 		);
-		dispatcher.register(Commands.literal("si").requires((iCommandSender) -> iCommandSender.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
-			.then(Commands.argument("inventory-name", StringArgumentType.word())
+		dispatcher.register(Commands.literal("si").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
+			.then(Commands.argument("inventory-name", StringArgument.word())
 			.executes((command) -> {
 				return saveinventory(command);
 			}))
@@ -41,7 +41,7 @@ public class CommandSaveinventory {
 			return 1;
 		}
 		
-		String inventoryname = StringArgumentType.getString(command, "inventory-name").toLowerCase();
+		String inventoryname = StringArgument.getString(command, "inventory-name").toLowerCase();
 		if (inventoryname.trim() == "") {
 			MessageFunctions.sendTranslatableMessage(source, "collective.saveandloadinventories.message.inventorynameinvalid", ChatFormatting.RED, inventoryname);
 			return 0;

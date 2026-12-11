@@ -1,39 +1,39 @@
 package com.serilum.saveandloadinventories.cmds;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.natamus.collective.functions.PlayerFunctions;
-import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.PlayerFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.saveandloadinventories.util.Util;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
-import net.minecraft.server.permissions.Permissions;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.world.entity.player.Player;
 
 public class CommandLoadinventory {
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-		dispatcher.register(Commands.literal("loadinventory").requires((iCommandSender) -> iCommandSender.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
-			.then(Commands.argument("inventory-name", StringArgumentType.word())
+		dispatcher.register(Commands.literal("loadinventory").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
+			.then(Commands.argument("inventory-name", StringArgument.word())
 			.executes((command) -> {
 				return loadInventory(command);
 			}))
-			.then(Commands.argument("inventory-name", StringArgumentType.word())
-			.then(Commands.argument("player-name", StringArgumentType.word())
+			.then(Commands.argument("inventory-name", StringArgument.word())
+			.then(Commands.argument("player-name", StringArgument.word())
 			.executes((command) -> {
 				return loadInventoryForPlayerName(command);
 			})))
 		);
-		dispatcher.register(Commands.literal("li").requires((iCommandSender) -> iCommandSender.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
-			.then(Commands.argument("inventory-name", StringArgumentType.word())
+		dispatcher.register(Commands.literal("li").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
+			.then(Commands.argument("inventory-name", StringArgument.word())
 			.executes((command) -> {
 				return loadInventory(command);
 			}))
-			.then(Commands.argument("inventory-name", StringArgumentType.word())
-			.then(Commands.argument("player-name", StringArgumentType.word())
+			.then(Commands.argument("inventory-name", StringArgument.word())
+			.then(Commands.argument("player-name", StringArgument.word())
 			.executes((command) -> {
 				return loadInventoryForPlayerName(command);
 			})))
@@ -52,7 +52,7 @@ public class CommandLoadinventory {
 			return 1;
 		}
 		
-		String inventoryname = StringArgumentType.getString(command, "inventory-name").toLowerCase();
+		String inventoryname = StringArgument.getString(command, "inventory-name").toLowerCase();
 		if (inventoryname.trim() == "") {
 			MessageFunctions.sendTranslatableMessage(source, "collective.saveandloadinventories.message.inventorynameinvalid", ChatFormatting.RED, inventoryname);
 			return 0;
@@ -81,13 +81,13 @@ public class CommandLoadinventory {
 			return 1;
 		}
 		
-		String inventoryname = StringArgumentType.getString(command, "inventory-name").toLowerCase();
+		String inventoryname = StringArgument.getString(command, "inventory-name").toLowerCase();
 		if (inventoryname.trim() == "") {
 			MessageFunctions.sendTranslatableMessage(source, "collective.saveandloadinventories.message.inventorynameinvalid", ChatFormatting.RED, inventoryname);
 			return 0;
 		}
 		
-		String targetname = StringArgumentType.getString(command, "player-name").toLowerCase();
+		String targetname = StringArgument.getString(command, "player-name").toLowerCase();
 		Player target = PlayerFunctions.matchPlayer(player, targetname.toLowerCase());
 		if (target == null) {
 			MessageFunctions.sendTranslatableMessage(source, "collective.saveandloadinventories.message.unablefindonline", ChatFormatting.RED, targetname);
