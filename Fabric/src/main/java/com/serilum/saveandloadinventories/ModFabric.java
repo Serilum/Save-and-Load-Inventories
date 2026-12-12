@@ -2,6 +2,7 @@ package com.serilum.saveandloadinventories;
 
 import com.serilum.collective.check.RegisterMod;
 import com.serilum.collective.check.ShouldLoadCheck;
+import com.serilum.saveandloadinventories.cmds.CommandDeleteinventory;
 import com.serilum.saveandloadinventories.cmds.CommandListinventories;
 import com.serilum.saveandloadinventories.cmds.CommandLoadinventory;
 import com.serilum.saveandloadinventories.cmds.CommandSaveinventory;
@@ -27,6 +28,7 @@ public class ModFabric implements ModInitializer {
 
 	private void loadEvents() {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+			CommandDeleteinventory.register(dispatcher);
 			CommandListinventories.register(dispatcher);
 			CommandLoadinventory.register(dispatcher);
 			CommandSaveinventory.register(dispatcher);
