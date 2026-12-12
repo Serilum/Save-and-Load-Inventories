@@ -1,6 +1,7 @@
 package com.serilum.saveandloadinventories.forge.events;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.serilum.saveandloadinventories.cmds.CommandDeleteinventory;
 import com.serilum.saveandloadinventories.cmds.CommandListinventories;
 import com.serilum.saveandloadinventories.cmds.CommandLoadinventory;
 import com.serilum.saveandloadinventories.cmds.CommandSaveinventory;
@@ -13,6 +14,7 @@ public class ForgeCommandRegisterEvent {
 	public static void registerCommands(RegisterCommandsEvent e) {
 		CommandDispatcher<CommandSourceStack> dispatcher = e.getDispatcher();
 
+		CommandDeleteinventory.register(dispatcher);
 		CommandListinventories.register(dispatcher);
 		CommandLoadinventory.register(dispatcher);
 		CommandSaveinventory.register(dispatcher);
