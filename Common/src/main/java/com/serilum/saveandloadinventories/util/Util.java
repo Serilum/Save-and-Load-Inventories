@@ -22,7 +22,18 @@ public class Util {
 	private static final String dirPath = DataFunctions.getConfigDirectory() + File.separator + "saveandloadinventories";
 
 	private static File getInventoryFile(String inventoryName) {
-		return new File(dirPath + File.separator + inventoryName + ".txt");
+		File inventoryFile = new File(dirPath + File.separator + inventoryName + ".txt");
+		if (inventoryFile.isFile()) {
+			return inventoryFile;
+		}
+
+		for (String existingInventoryName : getInventoryNames()) {
+			if (existingInventoryName.equalsIgnoreCase(inventoryName)) {
+				return new File(dirPath + File.separator + existingInventoryName + ".txt");
+			}
+		}
+
+		return inventoryFile;
 	}
 
 	public static boolean writeGearStringToFile(String inventoryName, String gearString) {
@@ -84,7 +95,7 @@ public class Util {
 
 	public static CompletableFuture<Suggestions> suggestInventoryNames(SuggestionsBuilder builder) {
 		for (String inventoryName : getInventoryNames()) {
-			if (inventoryName.startsWith(builder.getRemainingLowerCase())) {
+			if (inventoryName.toLowerCase().startsWith(builder.getRemainingLowerCase())) {
 				builder.suggest(inventoryName);
 			}
 		}
